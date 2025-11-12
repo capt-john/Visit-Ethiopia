@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="style.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+     <link rel="icon" type="image/png" href="ethiopia.png">
+    <title>Visit Ethiopia</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Ethiopia Gallery</h1>
+            <p class="subtitle">Discover Ethiopia Through the Artist's Eye</p>
+            <div class="search-container">
+                <i class="fas fa-search search-icon"></i>
+                <input type="text" class="search-bar" placeholder="Search images by keyword...">
+            </div>
+            <div class="filter-controls">
+                <button class="filter-btn active" data-filter="all">All Images</button>
+                <button class="filter-btn" data-filter="nature"><i class="fas fa-mountain"></i> Nature</button>
+                <button class="filter-btn" data-filter="art"><i class="fas fa-paint-brush"></i> Arts</button>
+                <button class="filter-btn" data-filter="people"><i class="fas fa-user"></i> People</button>
+                <button class="filter-btn" data-filter="animals"><i class="fas fa-paw"></i> Animals</button>
+                <button class="filter-btn" data-filter="food"><i class="fas fa-utensils"></i> Food</button>
+            </div>
+        </header>
+        <div class="gallery">
+            <img src="C:\Users\C-Access\Desktop\Image Gallary\art1.jpeg">
+            <img src="C:\Users\C-Access\Desktop\Image Gallary\lalibela.jpeg">
+            <img src="C:\Users\C-Access\Desktop\Image Gallary\Arrt3.jpeg">
+            <img src="C:\Users\C-Access\Desktop\Image Gallary\Abay.jpg">
+            <img src="C:\Users\C-Access\Desktop\Image Gallary\semen.jpg">
+            <img src="C:\Users\C-Access\Desktop\Image Gallary\rasdashen.jpg">
+            <img src="C:\Users\C-Access\Desktop\Image Gallary\people2.jpg">
+            <img src="C:\Users\C-Access\Desktop\Image Gallary\People.jpg">
+            <img src="C:\Users\C-Access\Desktop\Image Gallary\walya2.jpg">
+            <img src="C:\Users\C-Access\Desktop\Image Gallary\kebro.jpg">
+            <img src="C:\Users\C-Access\Desktop\Image Gallary\food2.jpg">
+            <img src="C:\Users\C-Access\Desktop\Image Gallary\doro_wat.jpeg">
+        </div>
+        <div class="loader">
+            <div class="loader-circle"></div>
+            <div class="loader-circle"></div>
+            <div class="loader-circle"></div>
+        </div>
+    </div>
+    <div class="lightbox">
+        <span class="lightbox-close"><i class="fas fa-times"></i></span>
+        <span class="lightbox-prev"><i class="fas fa-chevron-left"></i></span>
+        <div class="lightbox-content">
+            <img class="lightbox-img" src="" alt="">
+            <div class="lightbox-caption">
+                <h3></h3>
+                <p></p>
+            </div>
+            <div class="lightbox-counter"></div>
+        </div>
+        <span class="lightbox-next"><i class="fas fa-chevron-right"></i></span>
+    </div>
+    
+    <footer>
+        <p>&copy; 2025 Yohannes Mesfin (JoSKY).  All rights reserved.</p>
+    </footer>
+    
+    <script>
+        const galleryData = [
+            { 
+                src: 'rasdashen.jpg', 
+                thumb: 'rasdashen.jpg',
+                category: 'nature', 
+                title: 'Ras Dashen', 
+                description: 'Ras Dashen is the highest mountain in Ethiopia. Located in the Simien Mountains National Park in the North Gondar Zone of the Amhara Region, it reaches an elevation of 4,550 metres.',
+                tags: ['Mountain', 'Ras Dashen', 'landscape']
+            },
+            
+            { 
+                src:'art1.jpeg', 
+                thumb: 'art1.jpeg',
+                category: 'art', 
+                title: 'The Blue Turban', 
+                description: 'This artwork depicts a woman with a blue turban, her face adorned with intricate patterns and colors.  by Birtukan Dejene.',
+                tags: ['Turban', 'Blue']
+            },
+            
+            { 
+                src: 'people2.jpg', 
+                thumb: 'people2.jpg',
+                category: 'people', 
+                title: 'Ethiopian', 
+                description: 'A group of people, some holding what appear to be gourds or containers, arranged around a table.',
+                tags: ['Ethiopian', 'Peoples']
+            },
+             { 
+                src: 'kebro.jpg', 
+                thumb: 'kebro.jpg',
+                category: 'animals', 
+                title: 'Ethiopian wolf', 
+                description: 'It is also known as the Simien fox or red jackal. These wolves are native to the Ethiopian Highlands. ',
+                tags: ['pet', 'outdoors', 'playful']
+            },
+            
+            { 
+                src: 'lalibela.jpeg', 
+                thumb: 'lalibela.jpeg',
+                category: 'art', 
+                title: 'Lalibela', 
+                description: 'Lalibela is a town in northern Ethiopia, renowned for its remarkable rock-hewn churches, which are a UNESCO World Heritage site',
+                tags: ['Historic', 'Orthodox', 'Church']
+            },
+            { 
+                src: 'walya2.jpg', 
+                thumb: 'walya2.jpg',
+                category: 'animals', 
+                title: 'Walia ibex', 
+                description: 'A wild goat species endemic to the Simien Mountains of Ethiopia. They are known for their large, curved horns, which can reach up to 110 cm in length in males.',
+                tags: ['wolf', 'fox', 'jackal']
+            },
+           
+            
+            { 
+                src: 'semen.jpg', 
+                thumb: 'semen.jpg',
+                category: 'nature', 
+                title: 'Mountain Sunset', 
+                description: 'A large group of Gelada baboons in their natural habitat, the Simien Mountains National Park in Ethiopia. ',
+                tags: ['mountain', 'sunset', 'clouds']
+            },
+            { 
+                src: 'People.jpg', 
+                thumb: 'People.jpg',
+                category: 'people', 
+                title: 'Ethiopian', 
+                description: 'Omo Valley, known for their unique cultural practices and body adornments',
+                tags: ['Ethiopian', 'Omo', 'Culture']
+            },
+            { 
+                src: 'food2.jpg', 
+                thumb: 'food2.jpg',
+                category: 'food', 
+                title: 'Gebeta', 
+                description: 'Ethiopian cuisine characteristically consists of vegetable and often very spicy meat dishes. ',
+                tags: ['Gebeta', 'Injera', 'beyeanet']
+            },
+           
+            { 
+                src: 'Abay.jpg', 
+                thumb: 'Abay.jpg',
+                category: 'nature', 
+                title: 'Blue Nile River', 
+                description: 'The Blue Nile is a river originating at Lake Tana in Ethiopia and Ethiopians call it Abay River',
+                tags: ['Nile', 'Abay', 'River']
+            },
+            { 
+                src: 'Arrt3.jpeg', 
+                thumb: 'Arrt3.jpeg',
+                category: 'art', 
+                title: 'Gachisalive', 
+                description: 'It depicts a woman with a blue complexion and a distinctive afro hairstyle, holding a mesob, a traditional Ethiopian basket.',
+                tags: ['Women', 'Mesob']
+            },
+             { 
+                src: 'doro_wat.jpeg', 
+                thumb: 'doro_wat.jpeg',
+                category: 'food', 
+                title: 'Doro Wet', 
+                description: 'An Ethiopian chicken stew, often considered the national dish of Ethiopia ',
+                tags: ['Doro', 'chicken']
+            }
+        ];
+
+        const gallery = document.querySelector('.gallery');
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const searchBar = document.querySelector('.search-bar');
+        const loader = document.querySelector('.loader');
+        const lightbox = document.querySelector('.lightbox');
+        const lightboxImg = document.querySelector('.lightbox-img');
+        const lightboxTitle = document.querySelector('.lightbox-caption h3');
+        const lightboxDesc = document.querySelector('.lightbox-caption p');
+        const lightboxCounter = document.querySelector('.lightbox-counter');
+        const closeBtn = document.querySelector('.lightbox-close');
+        const prevBtn = document.querySelector('.lightbox-prev');
+        const nextBtn = document.querySelector('.lightbox-next');
+
+        let currentImageIndex = 0;
+        let filteredImages = [];
+
+        function initGallery() {
+            setTimeout(() => {
+                renderGallery(galleryData);
+                filteredImages = [...galleryData];
+                loader.style.display = 'none';
+            }, 1000);
+        }
+        function renderGallery(images) {
+            gallery.innerHTML = '';
+            
+            if (images.length === 0) {
+                gallery.innerHTML = `
+                    <div class="no-results" style="grid-column: 1/-1; text-align: center; padding: 2rem;">
+                        <i class="fas fa-image" style="font-size: 3rem; color: #adb5bd; margin-bottom: 1rem;"></i>
+                        <h3>No images found</h3>
+                        <p>Try adjusting your search or filter criteria</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            images.forEach((item, index) => {
+                const galleryItem = document.createElement('div');
+                galleryItem.className = `gallery-item ${item.category}`;
+                galleryItem.setAttribute('data-index', index);
+                
+                galleryItem.innerHTML = `
+                    <div class="category-badge">${item.category.charAt(0).toUpperCase() + item.category.slice(1)}</div>
+                    <img src="${item.thumb || item.src}" alt="${item.title}" loading="lazy">
+                    <div class="caption">
+                        <h3>${item.title}</h3>
+                        <p>${item.description}</p>
+                    </div>
+                `;
+                
+                galleryItem.addEventListener('click', () => openLightbox(index));
+                gallery.appendChild(galleryItem);
+            });
+        }
+
+        function filterGallery(category) {
+            if (category === 'all') {
+                filteredImages = [...galleryData];
+            } else {
+                filteredImages = galleryData.filter(item => item.category === category);
+            }
+            
+            renderGallery(filteredImages);
+            updateActiveFilter(category);
+        }
+
+        function searchGallery(query) {
+            const normalizedQuery = query.toLowerCase().trim();
+            
+            if (!normalizedQuery) {
+                filteredImages = [...galleryData];
+                renderGallery(filteredImages);
+                return;
+            }
+            
+            filteredImages = galleryData.filter(item => 
+                item.title.toLowerCase().includes(normalizedQuery) ||
+                item.description.toLowerCase().includes(normalizedQuery) ||
+                item.tags.some(tag => tag.toLowerCase().includes(normalizedQuery))
+            );
+            
+            renderGallery(filteredImages);
+        }
+
+        function updateActiveFilter(category) {
+            filterBtns.forEach(btn => {
+                btn.classList.remove('active');
+                if (btn.dataset.filter === category) {
+                    btn.classList.add('active');
+                }
+            });
+        }
+
+        function openLightbox(index) {
+            currentImageIndex = parseInt(index);
+            const item = filteredImages[currentImageIndex];
+            
+            lightboxImg.src = item.src;
+            lightboxTitle.textContent = item.title;
+            lightboxDesc.textContent = item.description;
+            lightboxCounter.textContent = `${currentImageIndex + 1} / ${filteredImages.length}`;
+            
+            lightbox.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeLightbox() {
+            lightbox.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+        function prevImage() {
+            currentImageIndex = (currentImageIndex - 1 + filteredImages.length) % filteredImages.length;
+            updateLightboxContent();
+        }
+        function nextImage() {
+            currentImageIndex = (currentImageIndex + 1) % filteredImages.length;
+            updateLightboxContent();
+        }
+        function updateLightboxContent() {
+            const item = filteredImages[currentImageIndex];
+            lightboxImg.style.opacity = 0;
+            setTimeout(() => {
+                lightboxImg.src = item.src;
+                lightboxTitle.textContent = item.title;
+                lightboxDesc.textContent = item.description;
+                lightboxCounter.textContent = `${currentImageIndex + 1} / ${filteredImages.length}`;
+                lightboxImg.style.opacity = 1;
+            }, 300);
+        }
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterGallery(btn.dataset.filter);
+            });
+        });
+
+        searchBar.addEventListener('input', (e) => {
+            searchGallery(e.target.value);
+        });
+
+        closeBtn.addEventListener('click', closeLightbox);
+        prevBtn.addEventListener('click', prevImage);
+        nextBtn.addEventListener('click', nextImage);
+
+        document.addEventListener('keydown', (e) => {
+            if (lightbox.classList.contains('active')) {
+                if (e.key === 'Escape') closeLightbox();
+                if (e.key === 'ArrowLeft') prevImage();
+                if (e.key === 'ArrowRight') nextImage();
+            }
+        });
+
+        lightbox.addEventListener('click', (e) => {
+            if (e.target === lightbox) {
+                closeLightbox();
+            }
+        });
+
+        document.addEventListener('DOMContentLoaded', initGallery);
+        if (!document.querySelector('.fa')) {
+            const faScript = document.createElement('script');
+            faScript.src = 'https://kit.fontawesome.com/your-code.js';
+            faScript.crossOrigin = 'anonymous';
+            document.head.appendChild(faScript);
+        }
+    </script>
+</body>
+</html>
